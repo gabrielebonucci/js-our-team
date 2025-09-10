@@ -37,3 +37,13 @@ const teamMembers = [
   }
 ];
 
+//Seleziono il container dall'HTMLdovo inseire le card
+const teamContainer = document.getElementById('teamContainer');
+
+//Funzione per creare il markup di una singola card
+function createTeamCard(member) {
+      // template literals (``) per creare facilmente la stringa HTML
+      const cardMarkup = `
+
+  `
+}
