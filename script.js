@@ -37,13 +37,35 @@ const teamMembers = [
   }
 ];
 
-//Seleziono il container dall'HTMLdovo inseire le card
-const teamContainer = document.getElementById('teamContainer');
+//Seleziono il container dall'HTML dove inserire le card
+const teamContainer = document.getElementById('team-container');
 
 //Funzione per creare il markup di una singola card
 function createTeamCard(member) {
       // template literals (``) per creare facilmente la stringa HTML
       const cardMarkup = `
+      <div class="card">
+        <div class="card-img">
+            <img src="${member.img}" alt="${member.name}">
+        </div>
 
-  `
+        <div class="card-content">
+            <h3>${member.name}</h3>
+            ${member.role} <br>
+            <a href="mailto:${member.email}">
+                ${member.email}
+            </a>
+        </div>
+      </div>
+        `;
+        return cardMarkup;
+        
+
+}
+// Ciclo sull'array teamMembers e generiamo le card
+for (const member of teamMembers) {
+    // Per ogni membro, chiamiamo la funzione per creare il suo HTML
+    const card = createTeamCard(member);
+// Aggiungo l'HTML della card al container
+teamContainer.innerHTML += card;
 }
