@@ -44,19 +44,22 @@ const teamContainer = document.getElementById('team-container');
 function createTeamCard(member) {
       // template literals (``) per creare facilmente la stringa HTML
       const cardMarkup = `
-      <div class="card">
-        <div class="card-img">
-            <img src="${member.img}" alt="${member.name}">
+     <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card text-bg-dark border-0 shadow-sm h-100">
+                <div class="row g-0">
+                    <div class="col-4">
+                        <img src="${member.img}" class="img-fluid rounded-start team-card-img" alt="${member.name}">
+                    </div>
+                    <div class="col-8">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">${member.name}</h5>
+                            <p class="card-text">${member.role}</p>
+                            <a href="mailto:${member.email}" class="text-info">${member.email}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="card-content">
-            <h3>${member.name}</h3>
-            ${member.role} <br>
-            <a href="mailto:${member.email}">
-                ${member.email}
-            </a>
-        </div>
-      </div>
         `;
         return cardMarkup;
         
